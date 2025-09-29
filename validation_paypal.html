@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Paiement PayPal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .amount {
+            font-size: 36px;
+            color: #28a745;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .details {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 5px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+        }
+
+        .paypal-logo {
+            width: 120px;
+            height: auto;
+            margin: 20px 0;
+        }
+
+        .transaction-id {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            color: #1976d2;
+            margin: 15px 0;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .amount {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Icône de succès -->
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <!-- Titre -->
+        <h1>Paiement Validé avec Succès!</h1>
+        <p>Votre transaction PayPal a été traitée avec succès.</p>
+
+        <!-- Montant -->
+        <div class="amount">€ 149.99</div>
+
+        <!-- Logo PayPal -->
+        <img src="images/paypal-logo.svg" alt="PayPal" class="paypal-logo">
+
+        <!-- Détails de la transaction -->
+        <div class="details">
+            <div class="detail-row">
+                <span>Marchand:</span>
+                <span>Boutique en Ligne</span>
+            </div>
+            <div class="detail-row">
+                <span>Date:</span>
+                <span id="current-date"></span>
+            </div>
+            <div class="detail-row">
+                <span>Méthode:</span>
+                <span>PayPal</span>
+            </div>
+            <div class="detail-row">
+                <span>Statut:</span>
+                <span style="color: #28a745;">Validé</span>
+            </div>
+            <div class="detail-row">
+                <span>Total:</span>
+                <span>€ 149.99</span>
+            </div>
+        </div>
+
+        <!-- ID de transaction -->
+        <div class="transaction-id">
+            ID Transaction: PP-4X8-2K9-7M3-N6Q
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="buttons">
+            <a href="#" class="btn btn-primary" onclick="window.print()">Imprimer Reçu</a>
+            <a href="#" class="btn btn-secondary">Retour à la Boutique</a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Un email de confirmation a été envoyé à votre adresse.</p>
+            <p>Merci pour votre achat!</p>
+        </div>
+    </div>
+
+    <script>
+        // Afficher la date actuelle
+        const today = new Date();
+        const options = { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        };
+        document.getElementById('current-date').textContent = 
+            today.toLocaleDateString('fr-FR', options);
+    </script>
+</body>
+</html>

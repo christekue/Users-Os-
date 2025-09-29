@@ -1,0 +1,21 @@
+<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond bleu PayPal -->
+  <rect width="120" height="40" rx="5" fill="#003087"/>
+  
+  <!-- Texte PayPal -->
+  <text x="10" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#009cde">
+    Pay
+  </text>
+  <text x="30" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#012169">
+    Pal
+  </text>
+  
+  <!-- Slogan -->
+  <text x="10" y="28" font-family="Arial, sans-serif" font-size="6" fill="#ffffff">
+    The safer, easier way to pay
+  </text>
+  
+  <!-- Icône stylisée -->
+  <circle cx="95" cy="12" r="8" fill="#009cde"/>
+  <path d="M90 12 L95 8 L100 12 L95 16 Z" fill="#ffffff"/>
+</svg>
