@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sondage d'Utilisation d'Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        .question-group {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #4f46e5;
+        }
+
+        .question-group:nth-child(even) {
+            background: #f1f5f9;
+            border-left-color: #7c3aed;
+        }
+
+        .question-label {
+            display: block;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .radio-item:hover, .checkbox-item:hover {
+            background-color: #e2e8f0;
+        }
+
+        .radio-item input, .checkbox-item input {
+            margin: 0;
+            transform: scale(1.2);
+        }
+
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rating-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating-option input {
+            transform: scale(1.3);
+        }
+
+        .rating-label {
+            font-size: 0.9em;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            .question-group {
+                padding: 20px;
+            }
+            
+            .rating-scale {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sondage d'Utilisation</h1>
+            <p>Aidez-nous à améliorer votre expérience utilisateur</p>
+        </div>
+
+        <div class="form-container">
+            <form id="surveyForm">
+                <!-- Question 1 -->
+                <div class="question-group">
+                    <label class="question-label">1. Depuis combien de temps utilisez-vous cette application ? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="usage_1" name="usage_duration" value="moins_1_mois" required>
+                            <label for="usage_1">Moins d'un mois</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="usage_2" name="usage_duration" value="1_6_mois">
+                            <label for="usage_2">1 à 6 mois</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="usage_3" name="usage_duration" value="6_12_mois">
+                            <label for="usage_3">6 mois à 1 an</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="usage_4" name="usage_duration" value="plus_1_an">
+                            <label for="usage_4">Plus d'un an</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-group">
+                    <label class="question-label">2. À quelle fréquence utilisez-vous l'application ? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="freq_1" name="frequency" value="quotidienne" required>
+                            <label for="freq_1">Quotidiennement</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="freq_2" name="frequency" value="hebdomadaire">
+                            <label for="freq_2">Plusieurs fois par semaine</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="freq_3" name="frequency" value="mensuelle">
+                            <label for="freq_3">Quelques fois par mois</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="freq_4" name="frequency" value="occasionnelle">
+                            <label for="freq_4">Occasionnellement</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-group">
+                    <label class="question-label">3. Évaluez votre satisfaction générale avec l'application <span class="required">*</span></label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="satisfaction_1" name="satisfaction" value="1" required>
+                            <label for="satisfaction_1" class="rating-label">Très insatisfait</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="satisfaction_2" name="satisfaction" value="2">
+                            <label for="satisfaction_2" class="rating-label">Insatisfait</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="satisfaction_3" name="satisfaction" value="3">
+                            <label for="satisfaction_3" class="rating-label">Neutre</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="satisfaction_4" name="satisfaction" value="4">
+                            <label for="satisfaction_4" class="rating-label">Satisfait</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="satisfaction_5" name="satisfaction" value="5">
+                            <label for="satisfaction_5" class="rating-label">Très satisfait</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-group">
+                    <label class="question-label">4. Quelle est la facilité d'utilisation de l'application ? <span class="required">*</span></label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="ease_1" name="ease_of_use" value="1" required>
+                            <label for="ease_1" class="rating-label">Très difficile</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="ease_2" name="ease_of_use" value="2">
+                            <label for="ease_2" class="rating-label">Difficile</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="ease_3" name="ease_of_use" value="3">
+                            <label for="ease_3" class="rating-label">Modérée</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="ease_4" name="ease_of_use" value="4">
+                            <label for="ease_4" class="rating-label">Facile</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="ease_5" name="ease_of_use" value="5">
+                            <label for="ease_5" class="rating-label">Très facile</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-group">
+                    <label class="question-label">5. Quelles fonctionnalités utilisez-vous le plus ? (plusieurs choix possibles)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feature_1" name="features" value="navigation">
+                            <label for="feature_1">Navigation principale</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feature_2" name="features" value="recherche">
+                            <label for="feature_2">Fonction de recherche</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feature_3" name="features" value="profil">
+                            <label for="feature_3">Gestion du profil</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feature_4" name="features" value="notifications">
+                            <label for="feature_4">Notifications</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feature_5" name="features" value="partage">
+                            <label for="feature_5">Fonctions de partage</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="feature_6" name="features" value="parametres">
+                            <label for="feature_6">Paramètres</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-group">
+                    <label class="question-label">6. Comment évaluez-vous la rapidité de l'application ? <span class="required">*</span></label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="speed_1" name="speed" value="1" required>
+                            <label for="speed_1" class="rating-label">Très lente</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="speed_2" name="speed" value="2">
+                            <label for="speed_2" class="rating-label">Lente</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="speed_3" name="speed" value="3">
+                            <label for="speed_3" class="rating-label">Correcte</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="speed_4" name="speed" value="4">
+                            <label for="speed_4" class="rating-label">Rapide</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="speed_5" name="speed" value="5">
+                            <label for="speed_5" class="rating-label">Très rapide</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-group">
+                    <label class="question-label">7. Avez-vous rencontré des bugs ou dysfonctionnements ? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="bugs_1" name="bugs" value="jamais" required>
+                            <label for="bugs_1">Jamais</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="bugs_2" name="bugs" value="rarement">
+                            <label for="bugs_2">Rarement</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="bugs_3" name="bugs" value="parfois">
+                            <label for="bugs_3">Parfois</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="bugs_4" name="bugs" value="souvent">
+                            <label for="bugs_4">Souvent</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-group">
+                    <label class="question-label">8. Le design de l'application vous plaît-il ? <span class="required">*</span></label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="design_1" name="design" value="1" required>
+                            <label for="design_1" class="rating-label">Pas du tout</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="design_2" name="design" value="2">
+                            <label for="design_2" class="rating-label">Peu</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="design_3" name="design" value="3">
+                            <label for="design_3" class="rating-label">Neutre</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="design_4" name="design" value="4">
+                            <label for="design_4" class="rating-label">Bien</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="design_5" name="design" value="5">
+                            <label for="design_5" class="rating-label">Beaucoup</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-group">
+                    <label class="question-label">9. Recommanderiez-vous cette application à un ami ? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="recommend_1" name="recommend" value="certainement_pas" required>
+                            <label for="recommend_1">Certainement pas</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="recommend_2" name="recommend" value="probablement_pas">
+                            <label for="recommend_2">Probablement pas</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="recommend_3" name="recommend" value="peut_etre">
+                            <label for="recommend_3">Peut-être</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="recommend_4" name="recommend" value="probablement">
+                            <label for="recommend_4">Probablement</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="recommend_5" name="recommend" value="certainement">
+                            <label for="recommend_5">Certainement</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-group">
+                    <label class="question-label">10. Sur quel appareil utilisez-vous principalement l'application ? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="device_1" name="device" value="smartphone" required>
+                            <label for="device_1">Smartphone</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="device_2" name="device" value="tablette">
+                            <label for="device_2">Tablette</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="device_3" name="device" value="ordinateur">
+                            <label for="device_3">Ordinateur</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="device_4" name="device" value="tous">
+                            <label for="device_4">Tous équitablement</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="question-group">
+                    <label class="question-label">11. Quelle fonctionnalité aimeriez-vous voir ajoutée ?</label>
+                    <textarea class="form-control" name="new_feature" rows="3" placeholder="Décrivez la fonctionnalité que vous aimeriez voir..."></textarea>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="question-group">
+                    <label class="question-label">12. Quel est votre niveau de satisfaction concernant le support client ?</label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="support_0" name="support" value="0">
+                            <label for="support_0" class="rating-label">Non utilisé</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="support_1" name="support" value="1">
+                            <label for="support_1" class="rating-label">Très insatisfait</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="support_2" name="support" value="2">
+                            <label for="support_2" class="rating-label">Insatisfait</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="support_3" name="support" value="3">
+                            <label for="support_3" class="rating-label">Satisfait</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="support_4" name="support" value="4">
+                            <label for="support_4" class="rating-label">Très satisfait</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="question-group">
+                    <label class="question-label">13. Combien de temps passez-vous en moyenne par session sur l'application ? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="time_1" name="session_time" value="moins_5min" required>
+                            <label for="time_1">Moins de 5 minutes</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="time_2" name="session_time" value="5_15min">
+                            <label for="time_2">5 à 15 minutes</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="time_3" name="session_time" value="15_30min">
+                            <label for="time_3">15 à 30 minutes</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="time_4" name="session_time" value="30_60min">
+                            <label for="time_4">30 minutes à 1 heure</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="time_5" name="session_time" value="plus_1h">
+                            <label for="time_5">Plus d'une heure</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="question-group">
+                    <label class="question-label">14. Qu'est-ce qui vous a motivé à utiliser cette application initialement ?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="motivation_1" name="motivation" value="recommandation">
+                            <label for="motivation_1">Recommandation d'un ami</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="motivation_2" name="motivation" value="publicite">
+                            <label for="motivation_2">Publicité</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="motivation_3" name="motivation" value="besoin_specifique">
+                            <label for="motivation_3">Besoin spécifique</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="motivation_4" name="motivation" value="curiosite">
+                            <label for="motivation_4">Curiosité</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="motivation_5" name="motivation" value="gratuite">
+                            <label for="motivation_5">Application gratuite</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="question-group">
+                    <label class="question-label">15. Avez-vous des commentaires ou suggestions d'amélioration ?</label>
+                    <textarea class="form-control" name="comments" rows="4" placeholder="Partagez vos commentaires, suggestions ou remarques..."></textarea>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn">Envoyer le sondage</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validation basique
+            const requiredFields = document.querySelectorAll('input[required]');
+            let allValid = true;
+            
+            requiredFields.forEach(field => {
+                if (field.type === 'radio') {
+                    const radioGroup = document.querySelectorAll(`input[name="${field.name}"]`);
+                    const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                    if (!isChecked) {
+                        allValid = false;
+                        field.closest('.question-group').style.borderLeft = '4px solid #ef4444';
+                    } else {
+                        field.closest('.question-group').style.borderLeft = '';
+                    }
+                }
+            });
+            
+            if (allValid) {
+                // Simuler l'envoi du formulaire
+                alert('Merci pour votre participation ! Vos réponses ont été enregistrées.');
+                
+                // Ici, vous pourriez envoyer les données à un serveur
+                // const formData = new FormData(this);
+                // console.log('Données du formulaire:', Object.fromEntries(formData));
+            } else {
+                alert('Veuillez répondre à toutes les questions obligatoires (marquées d\'un *).');
+            }
+        });
+
+        // Animation smooth scroll pour la soumission
+        document.querySelector('.submit-btn').addEventListener('click', function() {
+            setTimeout(() => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
