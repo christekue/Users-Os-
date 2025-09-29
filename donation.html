@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faire un Don - Association Caritative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .donation-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .mission {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .mission h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .mission p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .donation-amounts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .amount-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .amount-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .amount-btn.selected {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .custom-amount {
+            margin: 20px 0;
+        }
+
+        .custom-amount input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .custom-amount input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .donate-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .donate-btn:active {
+            transform: translateY(0);
+        }
+
+        .security-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .security-info h3 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .security-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .impact-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .impact-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .impact-item {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .impact-amount {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .impact-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .donation-amounts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="donation-card">
+            <div class="header">
+                <h1>🤝 Faire un Don</h1>
+                <p>Votre générosité peut changer des vies</p>
+            </div>
+
+            <div class="content">
+                <div class="mission">
+                    <h2>Notre Mission</h2>
+                    <p>Nous œuvrons pour aider les personnes dans le besoin et construire un monde meilleur. Chaque don, petit ou grand, fait la différence et nous permet de continuer notre action solidaire.</p>
+                </div>
+
+                <div class="impact-section">
+                    <h3>L'impact de votre don</h3>
+                    <div class="impact-grid">
+                        <div class="impact-item">
+                            <div class="impact-amount">10€</div>
+                            <div class="impact-description">Peut nourrir une famille pendant un jour</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-amount">25€</div>
+                            <div class="impact-description">Peut fournir des fournitures scolaires</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-amount">50€</div>
+                            <div class="impact-description">Peut financer des soins médicaux de base</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="donationForm">
+                    <h3 style="margin-bottom: 20px; color: #2c3e50;">Choisissez votre montant</h3>
+                    
+                    <div class="donation-amounts">
+                        <div class="amount-btn" data-amount="10">10€</div>
+                        <div class="amount-btn" data-amount="25">25€</div>
+                        <div class="amount-btn" data-amount="50">50€</div>
+                        <div class="amount-btn" data-amount="100">100€</div>
+                        <div class="amount-btn" data-amount="200">200€</div>
+                    </div>
+
+                    <div class="custom-amount">
+                        <input type="number" id="customAmount" placeholder="Ou saisissez un montant personnalisé (€)" min="1" step="0.01">
+                    </div>
+
+                    <h3 style="margin: 30px 0 20px 0; color: #2c3e50;">Vos informations</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Prénom <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Nom <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Adresse</label>
+                        <input type="text" id="address" name="address" placeholder="Rue, numéro">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">Ville</label>
+                            <input type="text" id="city" name="city">
+                        </div>
+                        <div class="form-group">
+                            <label for="postalCode">Code postal</label>
+                            <input type="text" id="postalCode" name="postalCode">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Pays</label>
+                        <select id="country" name="country">
+                            <option value="FR">France</option>
+                            <option value="BE">Belgique</option>
+                            <option value="CH">Suisse</option>
+                            <option value="CA">Canada</option>
+                            <option value="OTHER">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="newsletter" name="newsletter" style="width: auto; margin-right: 10px;">
+                            Je souhaite recevoir la newsletter de l'association
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="anonymous" name="anonymous" style="width: auto; margin-right: 10px;">
+                            Je souhaite que mon don reste anonyme
+                        </label>
+                    </div>
+
+                    <div class="payment-methods">
+                        <div class="payment-method">💳 Carte bancaire</div>
+                        <div class="payment-method">🏛️ Virement</div>
+                        <div class="payment-method">📱 PayPal</div>
+                    </div>
+
+                    <button type="submit" class="donate-btn">
+                        💚 Faire un don maintenant
+                    </button>
+                </form>
+
+                <div class="security-info">
+                    <h3>🔒 Paiement 100% sécurisé</h3>
+                    <p>Vos informations personnelles et financières sont protégées par un cryptage SSL de niveau bancaire. Nous ne stockons aucune information de carte de crédit.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gestion de la sélection des montants prédéfinis
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Retirer la sélection des autres boutons
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+                // Sélectionner le bouton cliqué
+                this.classList.add('selected');
+                // Vider le champ montant personnalisé
+                document.getElementById('customAmount').value = '';
+            });
+        });
+
+        // Gestion du montant personnalisé
+        document.getElementById('customAmount').addEventListener('input', function() {
+            if (this.value) {
+                // Retirer la sélection des boutons prédéfinis
+                document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+            }
+        });
+
+        // Gestion de la soumission du formulaire
+        document.getElementById('donationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer le montant sélectionné
+            let amount = 0;
+            const selectedBtn = document.querySelector('.amount-btn.selected');
+            const customAmount = document.getElementById('customAmount').value;
+            
+            if (selectedBtn) {
+                amount = parseFloat(selectedBtn.dataset.amount);
+            } else if (customAmount) {
+                amount = parseFloat(customAmount);
+            }
+            
+            if (amount <= 0) {
+                alert('Veuillez sélectionner un montant pour votre don.');
+                return;
+            }
+            
+            // Vérifier les champs obligatoires
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            
+            if (!firstName || !lastName || !email) {
+                alert('Veuillez remplir tous les champs obligatoires (marqués d\'un *).');
+                return;
+            }
+            
+            // Simuler le processus de paiement
+            alert(`Merci ${firstName} ${lastName} ! Votre don de ${amount}€ est en cours de traitement. Vous recevrez une confirmation par email à ${email}.`);
+            
+            // Dans un vrai site, ici on redirigerait vers le processeur de paiement
+            console.log('Don soumis:', {
+                amount: amount,
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                postalCode: document.getElementById('postalCode').value,
+                country: document.getElementById('country').value,
+                newsletter: document.getElementById('newsletter').checked,
+                anonymous: document.getElementById('anonymous').checked
+            });
+        });
+
+        // Animation d'entrée
+        window.addEventListener('load', function() {
+            document.querySelector('.donation-card').style.opacity = '0';
+            document.querySelector('.donation-card').style.transform = 'translateY(30px)';
+            document.querySelector('.donation-card').style.transition = 'all 0.6s ease';
+            
+            setTimeout(() => {
+                document.querySelector('.donation-card').style.opacity = '1';
+                document.querySelector('.donation-card').style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
