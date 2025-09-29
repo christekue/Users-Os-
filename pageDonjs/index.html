@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page de Don - pageDonjs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎁 Soutenez Notre Cause</h1>
+            <p class="subtitle">Votre générosité fait la différence</p>
+        </header>
+
+        <div class="donation-card">
+            <h2>Faire un don</h2>
+            
+            <div class="amount-selection">
+                <h3>Choisissez un montant</h3>
+                <div class="amount-buttons">
+                    <button class="amount-btn" data-amount="10">10 €</button>
+                    <button class="amount-btn" data-amount="25">25 €</button>
+                    <button class="amount-btn" data-amount="50">50 €</button>
+                    <button class="amount-btn" data-amount="100">100 €</button>
+                </div>
+                <div class="custom-amount">
+                    <label for="custom">Montant personnalisé :</label>
+                    <input type="number" id="custom" placeholder="Montant en €" min="1">
+                </div>
+            </div>
+
+            <form id="donationForm">
+                <div class="form-group">
+                    <label for="name">Nom complet *</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message (optionnel)</label>
+                    <textarea id="message" rows="3" placeholder="Laissez un message..."></textarea>
+                </div>
+
+                <div class="selected-amount">
+                    Montant sélectionné : <span id="displayAmount">0 €</span>
+                </div>
+
+                <button type="submit" class="submit-btn">Faire un don maintenant</button>
+            </form>
+        </div>
+
+        <div id="successMessage" class="success-message hidden">
+            <h2>✅ Merci pour votre générosité !</h2>
+            <p>Votre don de <span id="finalAmount"></span> a été reçu avec gratitude.</p>
+            <button onclick="resetForm()" class="reset-btn">Faire un autre don</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
