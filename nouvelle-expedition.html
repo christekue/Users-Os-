@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle Expédition - Gestion Expédition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-box-seam"></i> Gestion Expédition
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house"></i> Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="colis.html"><i class="bi bi-box"></i> Colis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="clients.html"><i class="bi bi-people"></i> Clients</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="expeditions.html"><i class="bi bi-truck"></i> Expéditions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="suivi.html"><i class="bi bi-pin-map"></i> Suivi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="statistiques.html"><i class="bi bi-graph-up"></i> Statistiques</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Nouvelle Expédition</h1>
+            <a href="expeditions.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Retour
+            </a>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <form id="formExpedition">
+                            <!-- Informations de base -->
+                            <h5 class="mb-3">Informations de base</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Date d'expédition *</label>
+                                    <input type="date" class="form-control" id="dateExpedition" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Transporteur *</label>
+                                    <select class="form-select" id="transporteur" required>
+                                        <option value="">Sélectionner un transporteur</option>
+                                        <option value="chronopost">Chronopost</option>
+                                        <option value="colissimo">Colissimo</option>
+                                        <option value="ups">UPS</option>
+                                        <option value="dhl">DHL</option>
+                                        <option value="fedex">FedEx</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Sélection des colis -->
+                            <h5 class="mb-3 mt-4">Colis à expédier</h5>
+                            <div class="mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div id="colisDisponibles">
+                                            <p class="text-muted">Chargement des colis disponibles...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Informations supplémentaires -->
+                            <h5 class="mb-3 mt-4">Informations supplémentaires</h5>
+                            <div class="mb-3">
+                                <label class="form-label">Remarques</label>
+                                <textarea class="form-control" id="remarques" rows="3"></textarea>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save"></i> Créer l'expédition
+                                </button>
+                                <a href="expeditions.html" class="btn btn-secondary">Annuler</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Résumé</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Colis sélectionnés:</strong> <span id="nbColisSelectionnes">0</span></p>
+                        <p><strong>Poids total:</strong> <span id="poidsTotal">0</span> kg</p>
+                        <hr>
+                        <p class="text-muted small mb-0">
+                            <i class="bi bi-info-circle"></i> Sélectionnez les colis à inclure dans cette expédition.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/nouvelle-expedition.js"></script>
+</body>
+</html>
