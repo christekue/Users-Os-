@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Colis - Gestion Expédition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-box-seam"></i> Gestion Expédition
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house"></i> Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="colis.html"><i class="bi bi-box"></i> Colis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="clients.html"><i class="bi bi-people"></i> Clients</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="expeditions.html"><i class="bi bi-truck"></i> Expéditions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="suivi.html"><i class="bi bi-pin-map"></i> Suivi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="statistiques.html"><i class="bi bi-graph-up"></i> Statistiques</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Détail du Colis <span id="colisNumero"></span></h1>
+            <a href="colis.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Retour
+            </a>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Informations principales -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Informations du colis</h5>
+                    </div>
+                    <div class="card-body" id="colisInfo">
+                        <p>Chargement...</p>
+                    </div>
+                </div>
+
+                <!-- Historique de suivi -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Historique de suivi</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="historiqueTimeline">
+                            <p class="text-muted">Aucun historique disponible</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <!-- Actions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" onclick="updateStatut()">
+                                <i class="bi bi-arrow-repeat"></i> Changer le statut
+                            </button>
+                            <button class="btn btn-info text-white" onclick="printLabel()">
+                                <i class="bi bi-printer"></i> Imprimer étiquette
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteColis()">
+                                <i class="bi bi-trash"></i> Supprimer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statut actuel -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Statut actuel</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div id="statutBadge"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal changement de statut -->
+    <div class="modal fade" id="modalStatut" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Changer le statut</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formStatut">
+                        <div class="mb-3">
+                            <label class="form-label">Nouveau statut</label>
+                            <select class="form-select" id="nouveauStatut" required>
+                                <option value="enregistre">Enregistré</option>
+                                <option value="transit">En transit</option>
+                                <option value="livre">Livré</option>
+                                <option value="retour">Retour</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Commentaire</label>
+                            <textarea class="form-control" id="commentaire" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveStatut()">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/detail-colis.js"></script>
+</body>
+</html>
