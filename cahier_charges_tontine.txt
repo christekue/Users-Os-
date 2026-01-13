@@ -1,0 +1,511 @@
+================================================================================
+                    CAHIER DES CHARGES - PROJET TONTINE
+================================================================================
+
+Date : 13 janvier 2026
+Version : 1.0
+Auteur : Équipe de développement Tontine
+
+
+================================================================================
+TABLE DES MATIÈRES
+================================================================================
+
+1. PRÉSENTATION DU PROJET
+2. CONTEXTE ET OBJECTIFS
+3. FONCTIONNALITÉS PRINCIPALES
+4. SYSTÈME DE PARRAINAGE
+5. ACTEURS ET RÔLES
+6. SPÉCIFICATIONS FONCTIONNELLES
+7. RÈGLES DE GESTION
+8. ARCHITECTURE TECHNIQUE
+9. SÉCURITÉ ET CONFIDENTIALITÉ
+10. LIVRABLES ET PLANNING
+
+
+================================================================================
+1. PRÉSENTATION DU PROJET
+================================================================================
+
+Nom du projet : Tontine
+
+Description générale :
+Tontine est une application mobile et web permettant de digitaliser la pratique
+traditionnelle de la tontine (système d'épargne rotatif entre membres d'un 
+groupe). L'application intègre un système innovant de bonus de parrainage pour
+encourager l'expansion du réseau et récompenser les membres actifs.
+
+Vision :
+Moderniser la tontine traditionnelle tout en préservant ses valeurs de 
+solidarité et de confiance mutuelle, en y ajoutant une dimension de croissance
+communautaire par le parrainage.
+
+
+================================================================================
+2. CONTEXTE ET OBJECTIFS
+================================================================================
+
+2.1 CONTEXTE
+------------
+La tontine est une pratique ancestrale d'épargne collective très répandue en
+Afrique et dans d'autres régions du monde. Les membres cotisent régulièrement
+et reçoivent à tour de rôle la totalité ou une partie de la cagnotte.
+
+Problématiques actuelles :
+- Gestion manuelle et risque d'erreurs
+- Manque de transparence dans les transactions
+- Difficultés de traçabilité
+- Absence de système de motivation pour recruter de nouveaux membres
+
+2.2 OBJECTIFS
+-------------
+Objectif principal :
+Créer une plateforme digitale sécurisée pour gérer les tontines avec un système
+de parrainage intégré.
+
+Objectifs spécifiques :
+- Automatiser la gestion des cotisations et distributions
+- Assurer la transparence totale des transactions
+- Implémenter un système de parrainage attractif
+- Faciliter la communication entre membres
+- Garantir la sécurité des fonds
+- Offrir une expérience utilisateur intuitive
+
+
+================================================================================
+3. FONCTIONNALITÉS PRINCIPALES
+================================================================================
+
+3.1 GESTION DES UTILISATEURS
+-----------------------------
+- Inscription avec vérification d'identité
+- Connexion sécurisée (email/mot de passe, biométrie)
+- Profil utilisateur complet
+- Historique des activités
+- Code de parrainage unique par utilisateur
+
+3.2 CRÉATION ET GESTION DE TONTINES
+------------------------------------
+- Créer une nouvelle tontine (administrateur)
+- Définir les paramètres :
+  * Nom et description
+  * Montant de la cotisation
+  * Périodicité (hebdomadaire, mensuelle)
+  * Nombre de membres maximum
+  * Mode de distribution (séquentiel, tirage au sort, enchères)
+  * Date de début et durée
+- Inviter des membres (par lien, code, ou parrainage)
+- Accepter/refuser les demandes d'adhésion
+
+3.3 SYSTÈME DE COTISATIONS
+---------------------------
+- Calendrier de cotisations
+- Notifications de rappel
+- Paiement en ligne sécurisé
+- Confirmation automatique des paiements
+- Gestion des retards de paiement
+- Historique des cotisations
+
+3.4 SYSTÈME DE DISTRIBUTION
+----------------------------
+- Ordre de passage transparent
+- Notification du bénéficiaire
+- Virement automatique au bénéficiaire
+- Historique des distributions
+- Gestion des litiges
+
+3.5 COMMUNICATION
+-----------------
+- Chat de groupe par tontine
+- Notifications push
+- Alertes par email/SMS
+- Annonces de l'administrateur
+
+
+================================================================================
+4. SYSTÈME DE PARRAINAGE
+================================================================================
+
+4.1 PRINCIPE
+------------
+Chaque membre dispose d'un code de parrainage unique. Lorsqu'un nouveau membre
+s'inscrit via ce code et participe activement à une tontine, le parrain reçoit
+des bonus.
+
+4.2 MÉCANISME DE PARRAINAGE
+----------------------------
+- Génération automatique d'un code unique par utilisateur
+- Partage du code via réseaux sociaux, email, SMS
+- Enregistrement du lien parrain-filleul lors de l'inscription
+- Validation du parrainage après la première cotisation du filleul
+
+4.3 TYPES DE BONUS
+------------------
+
+Bonus de bienvenue :
+- Montant fixe versé au parrain quand le filleul effectue sa première cotisation
+- Exemple : 5% du montant de la première cotisation
+
+Bonus récurrent :
+- Pourcentage des cotisations du filleul pendant une période définie
+- Exemple : 2% des cotisations pendant les 6 premiers mois
+
+Bonus de parrainage multiple :
+- Bonus progressif selon le nombre de filleuls actifs
+- Paliers : 5 filleuls (+10%), 10 filleuls (+20%), 20 filleuls (+50%)
+
+Bonus d'activité :
+- Si le filleul parraine lui-même d'autres membres (parrainage niveau 2)
+- Exemple : 1% des cotisations des filleuls de niveau 2
+
+4.4 RÈGLES DE PARRAINAGE
+-------------------------
+- Un utilisateur ne peut avoir qu'un seul parrain
+- Le parrainage doit être enregistré avant la première cotisation
+- Les bonus sont crédités sur le compte Tontine de l'utilisateur
+- Les bonus peuvent être retirés ou réinvestis dans d'autres tontines
+- Limite maximale de bonus par mois pour éviter les abus
+- Système anti-fraude : vérification de l'identité et des activités
+
+4.5 TABLEAU DE BORD PARRAINAGE
+-------------------------------
+- Nombre de filleuls actifs
+- Total des bonus gagnés
+- Statistiques mensuelles
+- Classement des meilleurs parrains
+- Objectifs de parrainage
+
+4.6 GAMIFICATION
+----------------
+- Badges de parrainage (Bronze, Argent, Or, Platine)
+- Niveaux d'ambassadeur
+- Récompenses spéciales pour les super-parrains
+- Concours mensuels avec prix
+
+
+================================================================================
+5. ACTEURS ET RÔLES
+================================================================================
+
+5.1 ADMINISTRATEUR SYSTÈME
+---------------------------
+- Gestion globale de la plateforme
+- Modération des tontines
+- Gestion des litiges
+- Surveillance des activités frauduleuses
+- Validation des retraits importants
+
+5.2 ADMINISTRATEUR DE TONTINE
+------------------------------
+- Créer et configurer sa tontine
+- Approuver les nouveaux membres
+- Définir l'ordre de passage
+- Gérer les retards de paiement
+- Communiquer avec les membres
+- Clôturer la tontine
+
+5.3 MEMBRE ACTIF
+----------------
+- S'inscrire à une ou plusieurs tontines
+- Effectuer ses cotisations
+- Recevoir sa distribution
+- Parrainer de nouveaux membres
+- Participer au chat
+- Consulter son historique
+
+5.4 MEMBRE PARRAINÉ (FILLEUL)
+------------------------------
+- Mêmes droits que le membre actif
+- Lien permanent avec son parrain
+- Contribue aux bonus de son parrain
+
+
+================================================================================
+6. SPÉCIFICATIONS FONCTIONNELLES
+================================================================================
+
+6.1 INSCRIPTION ET AUTHENTIFICATION
+------------------------------------
+- Formulaire d'inscription avec :
+  * Nom et prénoms
+  * Email
+  * Numéro de téléphone
+  * Mot de passe fort
+  * Photo d'identité (optionnelle mais recommandée)
+  * Code de parrainage (optionnel)
+  
+- Vérification par email/SMS
+- Connexion multi-facteurs (optionnelle)
+- Récupération de mot de passe sécurisée
+
+6.2 TABLEAU DE BORD PRINCIPAL
+------------------------------
+Affichage :
+- Solde total disponible
+- Tontines actives
+- Prochaines cotisations
+- Prochaines distributions
+- Bonus de parrainage du mois
+- Notifications récentes
+- Accès rapide aux fonctionnalités
+
+6.3 GESTION DES PAIEMENTS
+--------------------------
+Modes de paiement acceptés :
+- Carte bancaire
+- Mobile Money (MTN, Orange, Moov, etc.)
+- Virement bancaire
+- Portefeuille Tontine
+
+Processus :
+1. Notification de cotisation due
+2. Sélection du mode de paiement
+3. Confirmation de paiement
+4. Mise à jour automatique du statut
+5. Notification au groupe
+
+6.4 GESTION DES RETRAITS
+-------------------------
+- Demande de retrait du solde disponible
+- Vérification de l'identité
+- Délai de traitement (24-48h)
+- Frais de retrait transparents
+- Historique des retraits
+
+6.5 SYSTÈME DE NOTIFICATIONS
+-----------------------------
+Types de notifications :
+- Rappel de cotisation (3 jours, 1 jour, jour J)
+- Cotisation reçue
+- Distribution imminente
+- Nouveau filleul parrainé
+- Bonus de parrainage crédité
+- Nouveaux messages dans le chat
+- Alertes importantes
+
+Canaux : Push, Email, SMS (selon préférences)
+
+
+================================================================================
+7. RÈGLES DE GESTION
+================================================================================
+
+7.1 RÈGLES TONTINES
+--------------------
+- Minimum 3 membres, maximum 50 membres par tontine
+- Cotisation minimale : 5 000 FCFA
+- Cotisation maximale : 1 000 000 FCFA
+- Périodicité : hebdomadaire, bi-mensuelle ou mensuelle
+- Durée maximale : 24 mois
+- Pénalité de retard : 5% après 3 jours
+- Exclusion après 2 retards consécutifs
+
+7.2 RÈGLES DE PARRAINAGE
+-------------------------
+- Code de parrainage valide à vie
+- Bonus maximum par mois : 500 000 FCFA
+- Minimum de retrait des bonus : 10 000 FCFA
+- Validation du filleul après première cotisation réussie
+- Bonus de niveau 2 limité à 3 niveaux de profondeur
+- Interdiction de créer plusieurs comptes pour auto-parrainage
+
+7.3 RÈGLES FINANCIÈRES
+-----------------------
+- Frais de plateforme : 2% par cotisation
+- Frais de retrait : 1% (minimum 500 FCFA)
+- Pas de frais sur les bonus de parrainage
+- Remboursement en cas d'annulation avant le début
+- Fonds sécurisés sur compte séquestre
+
+7.4 RÈGLES DE SÉCURITÉ
+-----------------------
+- Vérification d'identité obligatoire pour retraits > 100 000 FCFA
+- Blocage automatique en cas d'activité suspecte
+- Limite de tentatives de connexion : 5
+- Session expirée après 30 minutes d'inactivité
+- Chiffrement des données sensibles
+
+
+================================================================================
+8. ARCHITECTURE TECHNIQUE
+================================================================================
+
+8.1 TECHNOLOGIES SUGGÉRÉES
+---------------------------
+Frontend Mobile :
+- React Native ou Flutter (iOS et Android)
+- Interface responsive et intuitive
+
+Frontend Web :
+- React.js ou Vue.js
+- Design moderne et accessible
+
+Backend :
+- Node.js (Express) ou Python (Django/FastAPI)
+- API RESTful ou GraphQL
+- Architecture microservices
+
+Base de données :
+- PostgreSQL (données transactionnelles)
+- Redis (cache et sessions)
+- MongoDB (logs et analytics)
+
+Paiements :
+- Intégration API Mobile Money
+- Stripe ou PayPal pour cartes bancaires
+- Système de wallet interne
+
+Infrastructure :
+- Cloud AWS, Google Cloud ou Azure
+- CI/CD automatisé
+- Monitoring et logs centralisés
+
+8.2 MODULES PRINCIPAUX
+-----------------------
+- Module d'authentification et autorisation
+- Module de gestion des utilisateurs
+- Module de gestion des tontines
+- Module de paiement et transactions
+- Module de parrainage et bonus
+- Module de notifications
+- Module de communication (chat)
+- Module d'administration
+- Module de reporting et analytics
+
+
+================================================================================
+9. SÉCURITÉ ET CONFIDENTIALITÉ
+================================================================================
+
+9.1 SÉCURITÉ DES DONNÉES
+-------------------------
+- Chiffrement SSL/TLS pour toutes les communications
+- Chiffrement des données sensibles en base
+- Sauvegarde quotidienne automatique
+- Plan de reprise d'activité (PRA)
+- Tests de sécurité réguliers
+
+9.2 PROTECTION DES FONDS
+-------------------------
+- Compte séquestre auprès d'une institution bancaire
+- Séparation des fonds utilisateurs et fonds opérationnels
+- Assurance des dépôts
+- Audit financier trimestriel
+
+9.3 CONFORMITÉ
+--------------
+- RGPD (protection des données personnelles)
+- Régulations bancaires locales
+- Politique de confidentialité transparente
+- Conditions générales d'utilisation claires
+- Processus KYC (Know Your Customer)
+
+9.4 PRÉVENTION DE LA FRAUDE
+----------------------------
+- Détection d'anomalies par IA
+- Vérification d'identité renforcée
+- Limites de transactions
+- Liste noire d'utilisateurs frauduleux
+- Système de reporting communautaire
+
+
+================================================================================
+10. LIVRABLES ET PLANNING
+================================================================================
+
+10.1 LIVRABLES
+--------------
+Phase 1 - MVP (3 mois) :
+- Application mobile iOS et Android
+- Fonctionnalités de base de tontine
+- Système de paiement simplifié
+- Système de parrainage basique
+
+Phase 2 - Extension (2 mois) :
+- Application web responsive
+- Système de parrainage avancé avec gamification
+- Chat et notifications enrichies
+- Dashboard administrateur
+
+Phase 3 - Optimisation (1 mois) :
+- Analytics et reporting
+- Optimisations performance
+- Tests de charge
+- Documentation complète
+
+10.2 PLANNING INDICATIF
+------------------------
+Mois 1-2 : Conception et design UX/UI
+Mois 2-4 : Développement backend et API
+Mois 3-5 : Développement frontend mobile
+Mois 5-6 : Intégration paiements et tests
+Mois 6 : Tests utilisateurs et corrections
+Mois 7 : Déploiement et lancement
+
+10.3 BUDGET ESTIMATIF
+---------------------
+Développement : 15 000 000 - 25 000 000 FCFA
+Infrastructure (1ère année) : 3 000 000 - 5 000 000 FCFA
+Marketing et lancement : 5 000 000 - 10 000 000 FCFA
+Maintenance (mensuelle) : 1 000 000 - 2 000 000 FCFA
+
+10.4 INDICATEURS DE SUCCÈS (KPI)
+---------------------------------
+- Nombre d'utilisateurs actifs mensuels
+- Nombre de tontines créées
+- Volume total de transactions
+- Taux de parrainage (filleuls par parrain)
+- Taux de rétention des utilisateurs
+- Montant moyen des cotisations
+- Taux de satisfaction utilisateur (NPS)
+
+
+================================================================================
+CONCLUSION
+================================================================================
+
+Le projet Tontine vise à moderniser une pratique sociale séculaire en y 
+intégrant la technologie et l'innovation du parrainage. Cette application 
+répond à un besoin réel de digitalisation tout en créant un cercle vertueux
+de croissance grâce au système de bonus de parrainage.
+
+Le succès du projet reposera sur :
+- Une expérience utilisateur exceptionnelle
+- La sécurité et la confiance
+- Un système de parrainage attractif et équitable
+- Une communauté engagée et solidaire
+
+L'équipe de développement s'engage à livrer une solution robuste, évolutive
+et centrée sur les besoins des utilisateurs.
+
+
+================================================================================
+ANNEXES
+================================================================================
+
+GLOSSAIRE
+---------
+Tontine : Système d'épargne rotatif où les membres cotisent régulièrement
+          et reçoivent à tour de rôle la cagnotte collective.
+
+Parrain : Membre qui invite un nouveau membre à rejoindre la plateforme.
+
+Filleul : Nouveau membre inscrit via le code de parrainage d'un parrain.
+
+Cotisation : Montant versé périodiquement par chaque membre de la tontine.
+
+Distribution : Versement de la cagnotte à un membre selon l'ordre établi.
+
+KYC : Know Your Customer - Processus de vérification d'identité.
+
+
+CONTACT
+-------
+Pour toute question concernant ce cahier des charges :
+Email : contact@tontine-app.com
+Téléphone : +XXX XXX XXX XXX
+
+
+================================================================================
+FIN DU DOCUMENT
+================================================================================
