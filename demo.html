@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Essayez gratuitement notre détecteur de plagiat">
+    <title>Démo - Projet test encore web</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>Projet test encore web</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="features.html">Fonctionnalités</a></li>
+                    <li><a href="how-it-works.html">Comment ça marche</a></li>
+                    <li><a href="pricing.html">Tarifs</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Essayez notre détecteur</h2>
+                    <p class="hero-subtitle">Analysez votre document en quelques secondes</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <div style="background: white; padding: 3rem; border-radius: 12px; box-shadow: var(--box-shadow);">
+                        <h2 style="margin-bottom: 2rem; text-align: center;">Analysez votre document</h2>
+                        
+                        <div style="margin-bottom: 2rem;">
+                            <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem;">
+                                <button class="btn btn-primary" onclick="showTextInput()">Coller le texte</button>
+                                <button class="btn btn-secondary" onclick="showFileInput()">Télécharger un fichier</button>
+                            </div>
+                        </div>
+
+                        <div id="textInputSection" style="display: block;">
+                            <div class="form-group">
+                                <label for="textContent">Collez votre texte ici</label>
+                                <textarea id="textContent" placeholder="Collez votre texte ici pour l'analyser..." style="min-height: 300px;"></textarea>
+                                <p style="font-size: 0.875rem; color: var(--gray-color); margin-top: 0.5rem;">
+                                    <span id="wordCount">0</span> mots | Maximum 5 000 mots pour l'essai gratuit
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="fileInputSection" style="display: none;">
+                            <div class="form-group">
+                                <label for="fileUpload">Choisissez votre fichier</label>
+                                <div style="border: 2px dashed #e2e8f0; border-radius: 12px; padding: 3rem; text-align: center; cursor: pointer; transition: var(--transition);" 
+                                     onmouseover="this.style.borderColor='var(--primary-color)'" 
+                                     onmouseout="this.style.borderColor='#e2e8f0'"
+                                     onclick="document.getElementById('fileUpload').click()">
+                                    <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+                                    <p style="font-size: 1.125rem; margin-bottom: 0.5rem;">Cliquez ou glissez votre fichier ici</p>
+                                    <p style="font-size: 0.875rem; color: var(--gray-color);">PDF, DOCX, TXT (max 10 MB)</p>
+                                    <input type="file" id="fileUpload" accept=".pdf,.docx,.doc,.txt" style="display: none;" onchange="handleFileSelect(event)">
+                                </div>
+                                <p id="fileName" style="margin-top: 1rem; font-weight: 600; text-align: center;"></p>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-large" onclick="analyzeDocument()" style="width: 100%; margin-top: 2rem;">
+                            Analyser le document
+                        </button>
+
+                        <div id="analysisResult" style="display: none; margin-top: 3rem; padding: 2rem; background: var(--light-color); border-radius: 12px;">
+                            <h3 style="text-align: center; margin-bottom: 2rem;">Résultat de l'analyse</h3>
+                            
+                            <div style="text-align: center; margin-bottom: 2rem;">
+                                <div id="similarityScore" style="font-size: 4rem; font-weight: bold; color: var(--success-color);">12%</div>
+                                <p style="font-size: 1.25rem; color: var(--gray-color);">Taux de similarité</p>
+                            </div>
+
+                            <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-weight: 600;">Originalité</span>
+                                    <span style="color: var(--success-color); font-weight: 600;">88%</span>
+                                </div>
+                                <div style="background: #e2e8f0; height: 10px; border-radius: 5px; margin-top: 0.5rem; overflow: hidden;">
+                                    <div style="background: var(--success-color); height: 100%; width: 88%; transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+
+                            <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <h4 style="margin-bottom: 1rem;">Sources détectées</h4>
+                                <ul style="list-style: none;">
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0;">
+                                        <strong>8%</strong> - Wikipedia.org
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0;">
+                                        <strong>3%</strong> - Academia.edu
+                                    </li>
+                                    <li style="padding: 0.5rem 0;">
+                                        <strong>1%</strong> - Autres sources
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+                                <button class="btn btn-secondary" onclick="resetAnalysis()">Nouvelle analyse</button>
+                                <button class="btn btn-primary" onclick="alert('Créez un compte pour télécharger le rapport complet')">Télécharger le rapport</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem; text-align: center;">
+                        <p style="color: var(--gray-color); margin-bottom: 1rem;">
+                            Cette démo est limitée à 5 000 mots et 3 analyses par jour
+                        </p>
+                        <a href="pricing.html" style="color: var(--primary-color); font-weight: 600;">
+                            Créez un compte gratuit pour plus de fonctionnalités →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Comment interpréter votre résultat ?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">✅</div>
+                        <h3 style="color: var(--success-color);">0-15%</h3>
+                        <p>Excellent ! Votre document est considéré comme original.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">⚠️</div>
+                        <h3 style="color: #f59e0b;">15-40%</h3>
+                        <p>Attention, certains passages nécessitent une révision.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">❌</div>
+                        <h3 style="color: var(--danger-color);">40%+</h3>
+                        <p>Problématique, une révision importante est nécessaire.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Projet test encore web</h4>
+                    <p>La solution de détection de plagiat la plus avancée du marché</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Produit</h4>
+                    <ul>
+                        <li><a href="features.html">Fonctionnalités</a></li>
+                        <li><a href="pricing.html">Tarifs</a></li>
+                        <li><a href="demo.html">Démo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Entreprise</h4>
+                    <ul>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="testimonials.html">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Confidentialité</a></li>
+                        <li><a href="terms.html">Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Projet test encore web. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function showTextInput() {
+            document.getElementById('textInputSection').style.display = 'block';
+            document.getElementById('fileInputSection').style.display = 'none';
+        }
+
+        function showFileInput() {
+            document.getElementById('textInputSection').style.display = 'none';
+            document.getElementById('fileInputSection').style.display = 'block';
+        }
+
+        document.getElementById('textContent').addEventListener('input', function() {
+            const text = this.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById('wordCount').textContent = words;
+        });
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('fileName').textContent = `Fichier sélectionné : ${file.name}`;
+            }
+        }
+
+        function analyzeDocument() {
+            const textContent = document.getElementById('textContent').value;
+            const fileInput = document.getElementById('fileUpload');
+            
+            if (!textContent && !fileInput.files.length) {
+                alert('Veuillez coller un texte ou télécharger un fichier');
+                return;
+            }
+
+            document.getElementById('analysisResult').style.display = 'block';
+            document.getElementById('analysisResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            const randomScore = Math.floor(Math.random() * 30) + 5;
+            document.getElementById('similarityScore').textContent = randomScore + '%';
+            
+            const color = randomScore < 15 ? 'var(--success-color)' : randomScore < 40 ? '#f59e0b' : 'var(--danger-color)';
+            document.getElementById('similarityScore').style.color = color;
+        }
+
+        function resetAnalysis() {
+            document.getElementById('textContent').value = '';
+            document.getElementById('fileUpload').value = '';
+            document.getElementById('fileName').textContent = '';
+            document.getElementById('wordCount').textContent = '0';
+            document.getElementById('analysisResult').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
